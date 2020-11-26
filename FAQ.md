@@ -11,3 +11,30 @@ As [stated by SoInsightful](https://www.reddit.com/r/javascript/comments/k0pa06/
 The obvious possible drawback:
 
 The library will, of course, not be a perfect representation of a real Postgres database. But I could absolutely see it being good enough for all testing purposes.
+
+
+## What if I need an extension, like uuid-ossp ?
+
+pg-mem does not implement any existing postgres extension (at time of writing) - it could be a bit too heavy to include everything, given that few people use them.
+
+That said, it's pretty easy to implement them yourself. For instance, if you use the `uuid_generate_v4()` function of `uuid-ossp`, you could register an implementation like this:
+
+```typescript
+  import { v4 } from 'uuid';
+
+  db.registerExtension('uuid-ossp', (schema) => {
+    schema.registerFunction({
+      name: 'uuid_generate_v4',
+      returns: DataType.uuid,
+      implementation: v4,
+    });
+  });
+```
+
+In which case, the following SQL statement will work as expected:
+
+```sql
+create extension "uuid-ossp";
+select uuid_generate_v4();
+```
+
