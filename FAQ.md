@@ -38,3 +38,39 @@ create extension "uuid-ossp";
 select uuid_generate_v4();
 ```
 
+
+## How to import my production schema in pg-mem ?
+
+You could just dump the schema in like this:
+
+```bash
+ pg_dump --schema-only --no-owner --no-acl --disable-triggers --no-comments --no-publications --no-security-labels --no-subscriptions --no-tablespaces --host HOST --user USER --password DBNAME > dump.sql
+```
+Replacing `HOST`, `USER` and `DBNAME` by your config.
+This will generate a `dump.sql` file that should be executable in pg-mem.
+
+⚠ If the dumped SQL is not supported by pg-mem, file an issue !
+
+Then, pretty straightforward:
+
+```typescript
+import fs from 'fs';
+import {newDb} from 'pg-mem';
+
+cons db = newDb();
+
+// create schema
+db.public.none(fs.readFileSync('dump.sql', 'utf8'));
+
+// then, create a backup (insert data that will be common to all tests before that if required)
+const backup = db.backup();
+```
+
+Then use it like that:
+
+```typescript
+// restore 'db' as original
+backup.restore();
+// => use 'db' !
+```
+
