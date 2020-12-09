@@ -1,4 +1,4 @@
-## Why use pg-mem instead of an instance of postgres in Docker ?
+## ❓ Why use pg-mem instead of an instance of postgres in Docker ?
 
 As [stated by SoInsightful](https://www.reddit.com/r/javascript/comments/k0pa06/pgmem_an_in_memory_postgres_db_instance_for_your/gdjv3uf?utm_source=share&utm_medium=web2x&context=3)
 
@@ -13,7 +13,7 @@ The obvious possible drawback:
 The library will, of course, not be a perfect representation of a real Postgres database. But I could absolutely see it being good enough for all testing purposes.
 
 
-## What if I need an extension, like uuid-ossp ?
+## ❓ What if I need an extension, like uuid-ossp ?
 
 pg-mem does not implement any existing postgres extension (at time of writing) - it could be a bit too heavy to include everything, given that few people use them.
 
@@ -39,7 +39,7 @@ select uuid_generate_v4();
 ```
 
 
-## How to import my production schema in pg-mem ?
+## ❓ How to import my production schema in pg-mem ?
 
 You could just dump the schema in like this:
 
