@@ -1,4 +1,4 @@
-## pg-native
+## 👉 pg-native
 
 You can ask `pg-mem` to get you an object wich implements the same behaviour as [pg-native](https://github.com/brianc/node-pg-native).
 
@@ -13,7 +13,7 @@ const Client = newDb.adapters.createPgNative();
 ```
 
 
-## node-postgres (pg)
+## 👉 node-postgres (pg)
 
 You can use `pg-mem` to get a memory version of the [node-postgres (pg)](https://github.com/brianc/node-postgres) module.
 
@@ -27,7 +27,7 @@ const {Client} = newDb.adapters.createPg();
 ```
 
 
-## pg-promise (pgp)
+## 👉 pg-promise (pgp)
 
 You can ask `pg-mem` to get you a [pg-promise](https://github.com/vitaly-t/pg-promise) instance bound to this db.
 
@@ -54,7 +54,7 @@ await pg.connect();
 ```
 
 
-## slonik
+## 👉 slonik
 
 You can use `pg-mem` to get a memory version of a [slonik](https://github.com/gajus/slonik) pool.
 
@@ -69,7 +69,7 @@ const pool = newDb.adapters.createSlonik();
 ```
 
 
-## Typeorm
+## 👉 Typeorm
 
 You can use `pg-mem` as a backend database for [Typeorm](https://github.com/typeorm/typeorm), [node-postgres (pg)](https://github.com/brianc/node-postgres).
 
