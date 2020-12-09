@@ -74,3 +74,5 @@ backup.restore();
 // => use 'db' !
 ```
 
+⚠ If your DB uses extensions, you'll have to mock them (see ad-hoc question in this FAQ)
+
