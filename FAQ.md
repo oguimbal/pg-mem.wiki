@@ -76,3 +76,33 @@ backup.restore();
 
 ⚠ If your DB uses extensions, you'll have to mock them (see ad-hoc question in this FAQ)
 
+
+## ❓ Does pg-mem support SQL migrations scripts ?
+
+Yes, it does. I adapted the [node-sqlite](https://github.com/kriasoft/node-sqlite/blob/6c0dc7f40f4342680df8cc381d4040bfd64410d4/src/utils/migrate.ts) algorithm that does just that. There is their documentation about it at time of writing:
+
+This module comes with a lightweight migrations API that works with [SQL-based migration files](https://github.com/kriasoft/node-sqlite/tree/master/migrations)
+
+With default configuration, you can create a `migrations/` directory in your project with SQL files,
+and call the `migrate()` method to run the SQL in the directory against the database.
+
+See this project's `migrations/` folder for examples.
+
+```typescript
+await db.public.migrate({    
+    /**
+    * If true, will force the migration API to rollback and re-apply the latest migration over
+    * again each time when Node.js app launches.
+    */
+    force?: boolean
+    /**
+    * Migrations table name. Default is 'migrations'
+    */
+    table?: string
+    /**
+    * Path to the migrations folder. Default is `path.join(process.cwd(), 'migrations')`
+    */
+    migrationsPath?: string
+})
+```
+
