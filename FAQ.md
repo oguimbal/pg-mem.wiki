@@ -27,6 +27,7 @@ That said, it's pretty easy to implement them yourself. For instance, if you use
       name: 'uuid_generate_v4',
       returns: DataType.uuid,
       implementation: v4,
+      impure: true,
     });
   });
 ```
