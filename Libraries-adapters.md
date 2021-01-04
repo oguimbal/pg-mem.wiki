@@ -71,8 +71,7 @@ const pool = newDb.adapters.createSlonik();
 
 ## 👉 Typeorm
 
-You can use `pg-mem` as a backend database for [Typeorm](https://github.com/typeorm/typeorm), [node-postgres (pg)](https://github.com/brianc/node-postgres).
-
+You can use `pg-mem` as a backend database for [Typeorm](https://github.com/typeorm/typeorm)
 Usage:
 ```typescript
 const db = newDb();
@@ -84,7 +83,7 @@ const connection = await db.adapters.createTypeormConnection({
 // create schema
 await connection.synchronize();
 
-// => you now can user your typeorm connection !
+// => you now can use your typeorm connection !
 ```
 
 See detailed examples [here](../blob/master/samples/typeorm/simple.ts) and [here](../blob/master/samples/typeorm/joins.ts).
@@ -94,3 +93,28 @@ See [restore points](../blob/master/readme.md#rollback-to-a-previous-state) to a
 __NB: Restore points only work if the schema has not been changed after the restore point has been created__
 
 note: You must install `typeorm` module first.
+
+
+
+## 👉 Knex
+
+You can use `pg-mem` as a backend database for [Knex](https://github.com/knex/knex)
+
+Usage:
+```typescript
+const db = newDb();
+
+// use this instead of require('knex')({ ... })
+const knex = await db.adapters.createKnex() as import('knex');
+
+// => use 'knex' as usual
+knex.schema.createTable(...)
+```
+
+See detailed example [here](../blob/master/samples/knex/knex.ts)
+
+See [restore points](../blob/master/readme.md#rollback-to-a-previous-state) to avoid running schema creation (your `.createTable()`s calls) on each test.
+
+__NB: Restore points only work if the schema has not been changed after the restore point has been created__
+
+note: You must install `knex` module first.
