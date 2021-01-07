@@ -31,14 +31,7 @@ const {Client} = newDb.adapters.createPg();
 
 You can ask `pg-mem` to get you a [pg-promise](https://github.com/vitaly-t/pg-promise) instance bound to this db.
 
-Given that pg-promise [does not provide](https://github.com/vitaly-t/pg-promise/issues/743) any way to be hooked, [I had to fork it](https://github.com/oguimbal/pg-promise).
-You must install this fork in order to use this  (not necessarily use it in production):
-
-```bash
-npm i @oguimbal/pg-promise -D
-```
-
-Then:
+⚠ This requires `pg-promise@10.8.7` or newer.
 
 ```typescript
 // instead of
@@ -52,7 +45,6 @@ const pg = await newDb.adapters.createPgPromise();
 // then use it like you would with pg-promise
 await pg.connect();
 ```
-
 
 ## 👉 slonik
 
