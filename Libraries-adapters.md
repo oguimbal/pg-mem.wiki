@@ -9,7 +9,7 @@ import Client from 'pg-native';
 
 // use:
 import {newDb} from 'pg-mem';
-const Client = newDb.adapters.createPgNative();
+const Client = newDb().adapters.createPgNative();
 ```
 
 
@@ -23,7 +23,7 @@ import {Client} from 'pg';
 
 // use:
 import {newDb} from 'pg-mem';
-const {Client} = newDb.adapters.createPg();
+const {Client} = newDb().adapters.createPg();
 ```
 
 
@@ -40,7 +40,7 @@ const pg = pgp(opts)
 
 // use:
 import {newDb} from 'pg-mem';
-const pg = await newDb.adapters.createPgPromise();
+const pg = await newDb().adapters.createPgPromise();
 
 // then use it like you would with pg-promise
 await pg.connect();
@@ -57,7 +57,7 @@ const pool = createPool(/* args */);
 
 // use:
 import {newDb} from 'pg-mem';
-const pool = newDb.adapters.createSlonik();
+const pool = newDb().adapters.createSlonik();
 ```
 
 
