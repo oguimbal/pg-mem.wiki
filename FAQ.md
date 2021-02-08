@@ -107,3 +107,9 @@ await db.public.migrate({
 })
 ```
 
+## ❓ How to use PLPGSQL or other scripts ?
+
+pg-mem does not implement PLPGSQL, nor other scripts such as PLV8 natively. You can, however, fake those by declaring a custom script compiler of your own.
+
+[More details here](https://github.com/oguimbal/pg-mem/wiki/Custom-language-declaration-(functions,-do-statements,-plpgsql,-plv8,-...))
+
