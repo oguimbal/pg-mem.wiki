@@ -29,7 +29,7 @@ If you declare simple plv8 functions, you could mock plv8 like this:
 
 ```typescript
 db.registerLanguage('plv8', ({ code, args }) => {
-            const argNames = args.map((x, i) => x.name ?? ('$' + i);
+            const argNames = args.map((x, i) => x.name ?? ('$' + i));
             return new Function(...argNames, code) as CompiledFunction;
         });
 ```
