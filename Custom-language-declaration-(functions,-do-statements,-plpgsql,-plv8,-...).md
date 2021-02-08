@@ -13,12 +13,12 @@ db.registerLanguage('mylang', () => {
 ```
 
 Doing that, this will work:
-```
+```pgsql
 CREATE FUNCTION myfunc(integer) AS $$ whatever you want $$ LANGUAGE mylang
 ```
 
 However, this will throw a `Functions not supported !` error:
-```
+```pgsql
 SELECT myfunc(42);
 ```
 
