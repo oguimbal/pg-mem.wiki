@@ -110,3 +110,32 @@ See [restore points](../blob/master/readme.md#rollback-to-a-previous-state) to a
 __NB: Restore points only work if the schema has not been changed after the restore point has been created__
 
 note: You must install `knex` module first.
+
+
+
+
+## 👉 Mikro-orm
+
+You can use `pg-mem` as a backend database for [mikro-orm](https://github.com/mikro-orm/mikro-orm)
+
+Usage:
+```typescript
+const db = newDb();
+const orm: MikroORM = await db.adapters.createMikroOrm({
+    entities: [/* your entities here ! */],
+})
+
+// create schema
+await orm.getSchemaGenerator().synchronize();
+
+// => you now can use mikro-orm as you are used to !
+```
+
+See detailed examples [here](../blob/master/samples/mikro-orm/mikro-orm.ts)
+
+See [restore points](../blob/master/readme.md#rollback-to-a-previous-state) to avoid running schema creation  (`.synchronize()`) on each test.
+
+__NB: Restore points only work if the schema has not been changed after the restore point has been created__
+
+note: You must install `@mikro-orm/core` and `@mikro-orm/postgresql` modules first.
+
