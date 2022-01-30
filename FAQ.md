@@ -109,7 +109,7 @@ await db.public.migrate({
 
 ## ❓ How to use PLPGSQL or other scripts ?
 
-You since v2.3.0, yoiu can use `CREATE FUNCTION`, but only `SQL` language is supported. Meaning that you can only have functions that are a single query, wrapped in a function.
+You since v2.3.0, you can use `CREATE FUNCTION`, but only `SQL` language is supported. Meaning that you can only have functions that are a single query, wrapped in a function.
 
 pg-mem does not implement PLPGSQL, nor other scripts such as PLV8 natively. You can, however, fake those by declaring a custom script compiler of your own.
 
