@@ -176,4 +176,6 @@ see unit tests [here](https://github.com/oguimbal/pg-mem/blob/master/src/tests/p
 
 ## Kysely
 
-[a good example is worth a thousand words](https://github.com/oguimbal/pg-mem/blob/47eca261b45161310497701ac4a52bed134a8dee/samples/kysely/kysely.ts#L23)
+[a good example is worth a thousand words](https://github.com/oguimbal/pg-mem/blob/47eca261b45161310497701ac4a52bed134a8dee/samples/kysely/kysely.ts#L23).
+
+See also [this issue](https://github.com/oguimbal/pg-mem/issues/379), where migrations are discussed
