@@ -139,3 +139,41 @@ __NB: Restore points only work if the schema has not been changed after the rest
 
 note: You must install `@mikro-orm/core` and `@mikro-orm/postgresql` modules first.
 
+
+
+## 👉 postgres.js
+
+Since [postgres.js](https://github.com/porsager/postgres) does not have any kind of easily hookable mechanism, pg-mem uses [pg-server](https://github.com/oguimbal/pg-server) to communicate with it... so:
+
+1) you will have to install peer dependencies: `postgres`  AND `pg-server`
+2) connect like this:
+
+```typescript
+import { newDb } from 'pg-mem';
+
+// init db
+const db = newDb();
+await sql`create table test(name text)`;
+await sql`insert into test values ('Alice'), ('Bob')`;
+
+// create postgres.js tag (use this instead of require('postgres').connect())
+const sql = db.adapters.createPostgresJsTag() as import('postgres').Sql;
+
+const pattern = 'A%';
+const results = [...await sql`select * from test where name like ${pattern}`];
+console.log(results);
+// prints [{    name: "Alice",   }]
+```
+
+⚠️ Given that this binding is very low level (down to the PG protocol itself), you can expect hangs or things that are not well implemented. Particularily related to:
+- concurrency, obviously (do not run concurrent queries)
+- named prepared statements
+- savepoints
+- other ?
+
+see unit tests [here](https://github.com/oguimbal/pg-mem/blob/master/src/tests/postgres.js-real.spec.ts)
+
+
+## Kysely
+
+[a good example is worth a thousand words](https://github.com/oguimbal/pg-mem/blob/47eca261b45161310497701ac4a52bed134a8dee/samples/kysely/kysely.ts#L23)
